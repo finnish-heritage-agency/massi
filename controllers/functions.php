@@ -89,6 +89,7 @@ function debug($text) {
  */
 function callRest($method, $url, $data, $decode = false, $retry = false) {
     $curl = curl_init();
+    curl_setopt($curl, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
     $url = REST_SERVICE . $url;
     curl_setopt($curl, CURLOPT_TIMEOUT, 3600);
     switch (strtoupper($method)) {
